@@ -1,4 +1,4 @@
-# CyberdDefenders PoisonedCredentials Lab
+# CyberDefenders PoisonedCredentials Lab
 # Resolucion
 
 En este nuevo laboratorio de CyberDefenders, se trabajara con lo que son protocolos LLMNR y con NBT
@@ -23,7 +23,7 @@ Son los metodos de que los ciberdelincuentes utilizan para alterar, corromper o 
 
 **In the context of the incident described in the scenario, the attacker initiated their actions by taking advantage of benign network traffic from legitimate machines. Can you identify the specific mistyped query made by the machine with the IP address 192.168.232.162?**
 
-En este primer ejercicio, se solicita encontrar cual fue el error que cometio el atacante al momento de realizar el ataque, en este tipo de trabajos, se debe ser bastante observador, con el comando
+En este primer ejercicio, se solicita encontrar cual fue el error que cometio el usuario legitimo del equipo, lo cual aprovecho el atacante para responder, en este tipo de trabajos, se debe ser bastante observador, con el comando
 ip.addr == 192.168.232.162 se puede observar todo el trafico que realizo el atacante, observar el error en SHAARE, se identifica facilmente ya que el Protocolo es NBNS
 
 ![imagenerror](https://github.com/JOGU-HP/CyberDefenders/blob/2ef9576df571be4c944e52912b25640a5ecf8f6a/Images/PoisonedCredentials/imagenerror.png)
@@ -46,7 +46,7 @@ Traducido, esto hace que los paquetes que lleguen a la direccion IP que se hace 
 
 Para la tercer pregunta, se requiere saber los equipos comprometidos y que han sido afectados por este ataque, se aplica un nuevo filtro nbns.addr==IP
 
-Este filtrado en Wireshark mira la cabecera en los paquetes enviados y recibidos por la IP atacante, el filtro muestra hacia que otros equipos ha llegado el ataque, mirando el contenido interno del protocolo
+Este filtrado en Wireshark busca la dirección IP dentro de la carga útil (payload) del mensaje NBNS, el filtro muestra hacia que otros equipos ha llegado el ataque, mirando el contenido interno del protocolo
 
 Se muestra que solo ha afectado a un equipo, internamente, la maquina maliciosa intenta resolverles el nombre del DNS que es falso creadas para engañar a las maquinas legitimas para que interactuen con la maquina atacante 
 
@@ -56,7 +56,7 @@ Se muestra que solo ha afectado a un equipo, internamente, la maquina maliciosa 
 
 **We suspect that user accounts may have been compromised. To assess this, we must determine the username associated with the compromised account. What is the username of the account that the attacker compromised?**
 
-Ahora, se desea saber que credenciales fueron comprometidas, aplicando el filtro ip.dst==IP se aisla solamente el trafico que ha salido y entrado de la IP del atacante, centrandonos unicamente en este equipo malicioso
+Ahora, se desea saber que credenciales fueron comprometidas, aplicando el filtro ip.dst==IP se aisla solamente el trafico que va hacia esa direccion, centrandonos unicamente en este equipo malicioso
 
 SMB2 SESSION_SETUP Response es un paquete que confirma el acceso a servidores mediante el cliente SMB (Server Message Block) si la autenticacion fue exitosa y entregar los parametros de seguridad que regiran en la conexion
 
@@ -89,3 +89,7 @@ Protocolos como LLMNR y NBT, protocolos de resolucion de nombres de dominio y co
 La aplicacion de filtros en Wireshark tambien es una de los principales temas que se deben reforzar, puesto que se deben conocer el filtrado de una IP como destino y como origen, aplicacion de protocolos e identicacion de versiones, hosts y nombres de maquinas de acceso
 
 Ser mas observador e investigador con la informacion, investigar mas a fondo lo que se muestra en el panel de Wireshark y no frustrarse con el proceso
+
+# Recomendaciones
+
+Para mitigar estos ataques y evitar que vuelvan a suceder en el futuro, se debe deshabilitar LLMNR y NBT-NS mediante políticas de grupo GPO, o habilitar SMB Signing.
