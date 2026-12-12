@@ -19,18 +19,18 @@ Son los metodos de que los ciberdelincuentes utilizan para alterar, corromper o 
 
 # Resolucion y explicacion
 
-Q1
-In the context of the incident described in the scenario, the attacker initiated their actions by taking advantage of benign network traffic from legitimate machines. Can you identify the specific mistyped query made by the machine with the IP address 192.168.232.162?
+**Q1**
+
+**In the context of the incident described in the scenario, the attacker initiated their actions by taking advantage of benign network traffic from legitimate machines. Can you identify the specific mistyped query made by the machine with the IP address 192.168.232.162?**
 
 En este primer ejercicio, se solicita encontrar cual fue el error que cometio el atacante al momento de realizar el ataque, en este tipo de trabajos, se debe ser bastante observador, con el comando
-
 ip.addr == 192.168.232.162 se puede observar todo el trafico que realizo el atacante, observar el error en SHAARE, se identifica facilmente ya que el Protocolo es NBNS
 
-!imagenerror
+![imagenerror](https://github.com/JOGU-HP/CyberDefenders/blob/2ef9576df571be4c944e52912b25640a5ecf8f6a/Images/PoisonedCredentials/imagenerror.png)
 
-Q2
+**Q2**
 
-We are investigating a network security incident. To conduct a thorough investigation, We need to determine the IP address of the rogue machine. What is the IP address of the machine acting as the rogue entity?
+**We are investigating a network security incident. To conduct a thorough investigation, We need to determine the IP address of the rogue machine. What is the IP address of the machine acting as the rogue entity?**
 
 Para responder la segunda pregunta, investigando el incidente se requiere daber la direccion IP del equipo no autorizado
 
@@ -38,11 +38,11 @@ Continuando con el filtrado en Wireshark ahora se usa ip.dst, este filtro de Wir
 
 Traducido, esto hace que los paquetes que lleguen a la direccion IP que se hace pasar por el equipo no autorizado puede interceptar las credenciales de quienes lleguen a escribirlas
 
-!identificacion de queryresponse
+![identificacion de queryresponse](https://github.com/JOGU-HP/CyberDefenders/blob/2ef9576df571be4c944e52912b25640a5ecf8f6a/Images/PoisonedCredentials/identificacion%20de%20queryresponse.png)
 
-Q3
+**Q3**
 
-As part of our investigation, identifying all affected machines is essential. What is the IP address of the second machine that received poisoned responses from the rogue machine?
+**As part of our investigation, identifying all affected machines is essential. What is the IP address of the second machine that received poisoned responses from the rogue machine?**
 
 Para la tercer pregunta, se requiere saber los equipos comprometidos y que han sido afectados por este ataque, se aplica un nuevo filtro nbns.addr==IP
 
@@ -50,11 +50,11 @@ Este filtrado en Wireshark mira la cabecera en los paquetes enviados y recibidos
 
 Se muestra que solo ha afectado a un equipo, internamente, la maquina maliciosa intenta resolverles el nombre del DNS que es falso creadas para engañar a las maquinas legitimas para que interactuen con la maquina atacante 
 
-!2do equipo infectado
+![2do equipo infectado](https://github.com/JOGU-HP/CyberDefenders/blob/2ef9576df571be4c944e52912b25640a5ecf8f6a/Images/PoisonedCredentials/2do%20equipo%20afectado.png)
 
-Q4
+**Q4**
 
-We suspect that user accounts may have been compromised. To assess this, we must determine the username associated with the compromised account. What is the username of the account that the attacker compromised?
+**We suspect that user accounts may have been compromised. To assess this, we must determine the username associated with the compromised account. What is the username of the account that the attacker compromised?**
 
 Ahora, se desea saber que credenciales fueron comprometidas, aplicando el filtro ip.dst==IP se aisla solamente el trafico que ha salido y entrado de la IP del atacante, centrandonos unicamente en este equipo malicioso
 
@@ -64,10 +64,11 @@ En ciberseguridad es fundamental conocer este paquete, ya que ayuda a los SOC a 
 
 En la imagen, se puede observar con que credenciales se tuvo acceso y mostrando que efectivamente usa el protocolo SMB2 (Service Message Block version 2)
 
-!Credenciales de acceso 
+![Credenciales de acceso](https://github.com/JOGU-HP/CyberDefenders/blob/2ef9576df571be4c944e52912b25640a5ecf8f6a/Images/PoisonedCredentials/credenciales%20de%20acceso.png)
 
-Q5
-As part of our investigation, we aim to understand the extent of the attacker's activities. What is the hostname of the machine that the attacker accessed via SMB?
+**Q5**
+
+**As part of our investigation, we aim to understand the extent of the attacker's activities. What is the hostname of the machine that the attacker accessed via SMB?**
 
 Para la ultima tarea en este laboratorio, se requiere conocer el nombre del host de la maquina a la que accedio el atacante via SMB
 
@@ -75,7 +76,7 @@ Utilizando el filtro ip.dst==IP and smb2 se filtra la IP y los paquetes smb que 
 
 Mostrando lo que mas importa, el nombre del host de la maquina atacante y el dominio, accediendo a la maquina llamada AccountingPC
 
-!imagen deteccion del host
+![imagen deteccion del host](https://github.com/JOGU-HP/CyberDefenders/blob/2ef9576df571be4c944e52912b25640a5ecf8f6a/Images/PoisonedCredentials/imagendeteccion%20del%20host.png)
 
 # Aprendizajes adquiridos
 
